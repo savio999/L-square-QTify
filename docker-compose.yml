@@ -1,0 +1,10 @@
+services:
+  qtify:
+    image: qtify
+    container_name: qtify
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+    command: npm run dev -- --host 0.0.0.0
