@@ -1,0 +1,14 @@
+.button {
+    color: var(--mui-palette-primary-main);
+    background-color: var(--mui-palette-common-black);
+    font-weight: 600;
+    font-size: 18px;
+    border: 1px solid var(--mui-palette-common-black);
+    border-radius: 12px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--mui-font-family);
+}
