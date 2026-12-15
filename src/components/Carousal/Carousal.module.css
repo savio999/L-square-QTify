@@ -1,0 +1,20 @@
+.prev, .next {
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+    position: absolute;
+    top: 45%;
+    z-index: 2;
+}
+
+.carousal {
+    position: relative;
+}
+
+.next {
+    left: 99%;
+}
+
+.prev {
+    left: -1%;
+}

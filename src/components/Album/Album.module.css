@@ -4,7 +4,7 @@
 }
 
 .album {
-    /* width: 159px; */
+    width: 100% !important;
     height: 205px; 
     border-radius: 10px !important;
     width: 216px;
