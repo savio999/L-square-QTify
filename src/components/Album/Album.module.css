@@ -1,0 +1,27 @@
+.albumContainer {
+    height: 232px;
+    margin-top:24px
+}
+
+.album {
+    /* width: 159px; */
+    height: 205px; 
+    border-radius: 10px !important;
+    width: 216px;
+}
+
+.likes {
+    background-color: var(--mui-palette-common-black) !important;
+    color: var(--mui-palette-secondary-main) !important;
+    height: 23px !important;
+    font-size: 10px !important;
+    font-weight: 400;
+    padding: 4px 8px;
+}
+
+.albumTitle {
+    color: var(--mui-palette-secondary-main) !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    margin-top: 5px !important;
+}

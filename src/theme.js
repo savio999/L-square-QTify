@@ -10,6 +10,9 @@ const theme = createTheme({
     secondary: {
       main: "#FFF",
     },
+    background:{
+        default: "#121212"
+    },
     common: {
       black: "#121212",
     },

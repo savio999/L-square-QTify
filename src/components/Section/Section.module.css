@@ -1,0 +1,13 @@
+.section {
+    margin: 32px;
+}
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sectionTitle {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: var(--mui-palette-secondary-main);
+}
