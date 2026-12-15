@@ -4,9 +4,7 @@ import './App.css'
 import { CssBaseline } from '@mui/material';
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
-import Album from './components/Album/Album';
-import Section from './components/Section/Section';
-import MyCollapse from './components/Section/Collpase';
+import Sections from './components/Section/Sections';
 
 function App() {
   return (
@@ -14,7 +12,7 @@ function App() {
       <CssBaseline>
         <Navbar/>
         <Hero />
-        <Section  title="Top Albums"/>
+        <Sections />
       </CssBaseline>
     </ThemeProvider>
   )

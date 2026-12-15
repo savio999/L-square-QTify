@@ -1,28 +1,10 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
 import { Box, Grid, Typography, Button, Collapse } from "@mui/material";
 import styles from "./Section.module.css";
 import Album from "../Album/Album";
 
-export default function Section({ title }) {
-  const [albumList, setAlbumList] = useState([]);
+export default function Section({ title, albumList }) {
   const [collapseSection, setCollapseSection] = useState(false);
-
-  useEffect(() => {
-    const getTopAlbums = async () => {
-      try {
-        const response = await axios.get(
-          "https://qtify-backend.labs.crio.do/albums/top",
-        );
-        setAlbumList(response.data);
-      } catch (error) {
-        console.log("Error fetching albums: " + error);
-      }
-    };
-
-    getTopAlbums();
-  }, []);
-
   return (
     <Box className={styles.section}>
       <Box className={styles.sectionHeader}>
