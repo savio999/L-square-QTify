@@ -11,3 +11,14 @@
     font-weight: 600 !important;
     color: var(--mui-palette-secondary-main);
 }
+
+.songTab {
+    color: var(--mui-palette-secondary-main) !important;
+    text-transform: none !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+.songTabs :global(.MuiTabs-indicator) {
+    background-color: var(--mui-palette-primary-main);
+}

@@ -5,31 +5,36 @@ import Section from "./Section";
 export default function Sections() {
   const [topAlbumList, setTopAlbumList] = useState([]);
   const [newAlbumList, setNewAlbumList] = useState([]);
+  const [songsList, setSongsList] = useState([]);
+  const [genres, setGenres] = useState([]);
 
   useEffect(() => {
     const fetchAlbums = async () => {
-        const results = await Promise.allSettled([
-            getAlbums("https://qtify-backend.labs.crio.do/albums/top"),
-            getAlbums("https://qtify-backend.labs.crio.do/albums/new")
-        ]);
+        const setters = [setTopAlbumList, setNewAlbumList, setSongsList, setGenres];
+        const names = ["Top Albums", "New Albums", "Songs","Genres"];
+        const urls = [
+          "https://qtify-backend.labs.crio.do/albums/top",
+          "https://qtify-backend.labs.crio.do/albums/new",
+          "https://qtify-backend.labs.crio.do/songs",
+          "https://qtify-backend.labs.crio.do/genres"
+        ];
 
-        if (results[0].status === "fulfilled") {
-            setTopAlbumList(results[0].value);
-        } else {
-            console.log("Top albums fetch failed: ", results[0].reason);
-        }
+        const results = await Promise.allSettled(urls.map(getData));
 
-        if (results[1].status === "fulfilled") {
-            setNewAlbumList(results[1].value);
-        } else {
-            console.log("Top albums fetch failed: ", results[1].reason);
-        }
+        results.forEach((result,index) => {
+            if (result.status === "fulfilled") {
+                setters[index](result.value);
+            } else {
+                 console.log(`Fetch failed (${names[index]}):`, result.reason);
+            }
+        });
+
     }
 
     fetchAlbums();
   }, []);
 
-  async function getAlbums(url) {
+  async function getData(url) {
     try {
         const response = await axios.get(url);
         return response.data;
@@ -40,8 +45,9 @@ export default function Sections() {
 
   return (
     <>
-        <Section title="Top Albums" albumList={topAlbumList} />
-        <Section title="New Albums" albumList={newAlbumList} />
+        <Section title="Top Albums" itemList={topAlbumList} />
+        <Section title="New Albums" itemList={newAlbumList} />
+        <Section title="Songs" itemList={songsList} isSong={true} genres={genres.data}/>
     </>
   );
 }
