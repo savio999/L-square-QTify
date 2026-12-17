@@ -56,14 +56,14 @@ function Search({ searchData, placeholder }) {
   };
 
   return (
-    <div style={{ position: "relative" }}>
+    <div className={styles.searchContainer}>
       <form
         className={styles.wrapper}
         onSubmit={(e) => {
           onSubmit(e, value);
         }}
       >
-        <div {...getRootProps()}>
+        <div className={styles.inputDiv} {...getRootProps()}>
           <input
             name="album"
             className={styles.search}

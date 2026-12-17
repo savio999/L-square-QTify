@@ -4,24 +4,29 @@
   border-radius: 8px;
   border-top-right-radius: 0px;
   border-bottom-right-radius: 0px;
-  border: 1px solid var(--color-black);
-  width: 502px;
+  border: 1px solid var(--mui-palette-common-black);
+  width: 500px;
+  flex: 1;
 }
 
 .wrapper {
   display: flex;
   align-items: stretch;
   height: 48px;
+  width: 100%;
+}
+
+.wrapper > div:first-child {
+  flex: 1;
 }
 
 .searchButton {
   border-radius: 0px 8px 8px 0px;
   padding: 14px 20px;
   height: 100%;
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--mui-palette-common-black);
   border-left: none;
   cursor: pointer;
-  height: 100%;
 }
 
 .listElement {
@@ -36,4 +41,31 @@
 
 .albumArtists {
   font-size: 12px;
+}
+
+.inputDiv {
+  display: flex;
+}
+
+.searchContainer {
+  position: relative;
+  width: 65%;
+}
+
+@media (max-width: 896px) {
+  .search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 787px) {
+  .searchContainer {
+    width: 100%;
+    order: 3;
+    margin: 8px 0px;
+  }
+
+  .search {
+    font-size: 11px;
+  }
 }

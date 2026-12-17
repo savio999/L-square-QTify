@@ -12,3 +12,10 @@
     cursor: pointer;
     font-family: var(--mui-font-family);
 }
+
+@media (max-width: 787px) {
+    .button {
+        font-size: 12px;
+        text-wrap: nowrap;
+    }
+}

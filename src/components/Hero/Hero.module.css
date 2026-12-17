@@ -8,3 +8,18 @@
   gap: 30px;
   color: var(--mui-palette-secondary-main);
 }
+
+.heroImg {
+  width: 312px !important;
+}
+
+@media (max-width: 787px) {
+  .heroText {
+    font-size: 14px;
+    padding-left: 10px;
+  }
+
+  .heroImg {
+  width: 150px !important;
+}
+}

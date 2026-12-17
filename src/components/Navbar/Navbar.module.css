@@ -7,3 +7,10 @@
   align-items: center;
   justify-content: space-between;
 }
+
+@media (max-width: 787px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: 115px;
+  }
+}
