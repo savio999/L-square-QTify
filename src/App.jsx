@@ -5,15 +5,26 @@ import { CssBaseline } from '@mui/material';
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
 import Sections from './components/Section/Sections';
-import Search from './components/Search/Search';
+import {useState} from "react";
+import { PageLoader } from "./components/Loader/PageLoader";
 
 function App() {
+  const [loading, setLoading] = useState(true);
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline>
-        <Navbar/>
-        <Hero />
-        <Sections />
+        { loading ?  
+          (
+            <PageLoader isViewable={loading} />
+          )
+         : (
+            <>
+              <Navbar/>
+              <Hero />              
+            </>
+          )
+        }
+        <Sections setLoading={setLoading} loading={loading}/>
       </CssBaseline>
     </ThemeProvider>
   )

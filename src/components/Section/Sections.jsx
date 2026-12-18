@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import Section from "./Section";
 
-export default function Sections() {
+export default function Sections({setLoading, loading}) {
   const [topAlbumList, setTopAlbumList] = useState([]);
   const [newAlbumList, setNewAlbumList] = useState([]);
   const [songsList, setSongsList] = useState([]);
@@ -10,6 +10,7 @@ export default function Sections() {
 
   useEffect(() => {
     const fetchAlbums = async () => {
+      try {
         const setters = [setTopAlbumList, setNewAlbumList, setSongsList, setGenres];
         const names = ["Top Albums", "New Albums", "Songs","Genres"];
         const urls = [
@@ -25,29 +26,29 @@ export default function Sections() {
             if (result.status === "fulfilled") {
                 setters[index](result.value);
             } else {
-                 console.log(`Fetch failed (${names[index]}):`, result.reason);
+                 console.error(`Fetch failed (${names[index]}):`, result.reason);
             }
         });
-
+      } finally {
+        setLoading(false);
+      }
     }
 
     fetchAlbums();
-  }, []);
+  }, [setLoading]);
 
   async function getData(url) {
-    try {
-        const response = await axios.get(url);
-        return response.data;
-      } catch (error) {
-        console.log("Error fetching albums: " + error);
-      }
+    const response = await axios.get(url);
+    return response.data;
   }
 
   return (
-    <>
+    ! loading && (
+      <>
         <Section title="Top Albums" itemList={topAlbumList} />
         <Section title="New Albums" itemList={newAlbumList} />
         <Section title="Songs" itemList={songsList} isSong={true} genres={genres.data}/>
-    </>
+      </>
+    )
   );
 }
